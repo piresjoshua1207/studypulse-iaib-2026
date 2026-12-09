@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyPulse — Smart Study & Revision Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>StudyPulse</h1>
+      <p class="subtitle">Track study hours, confidence & weak subjects</p>
+    </div>
+    <!-- Optional Enhancement (+5 Marks): Exam Countdown -->
+    <div class="countdown-box">
+      <label for="examDate">Target Exam Date:</label>
+      <input type="date" id="examDate" />
+      <span id="daysLeftBadge" class="badge">Set date</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- F6: Smart Alerts -->
+    <section class="card alerts-section">
+      <h2>Smart Alerts</h2>
+      <div id="alertsContainer" class="alerts-grid"></div>
+    </section>
+
+    <!-- F5: Goal & Dashboard -->
+    <section class="card dashboard-section">
+      <div class="section-header">
+        <h2>7-Day Dashboard & Weekly Goal</h2>
+        <div class="goal-input-group">
+          <label for="weeklyGoalInput">Weekly Goal (hrs):</label>
+          <input type="number" id="weeklyGoalInput" min="1" max="100" step="0.5" value="15" />
+          <button id="saveGoalBtn" class="btn-secondary">Update Goal</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Last 7 Days Total</span>
+          <strong id="totalHoursStat">0.0 hrs</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Sessions Logged</span>
+          <strong id="totalSessionsStat">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Weakest Subject</span>
+          <strong id="weakestSubjectStat">—</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Avg Confidence</span>
+          <strong id="avgConfidenceStat">0.0 / 5</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-label">
+          <span>Weekly Target Progress</span>
+          <span id="goalProgressText">0% (0 / 15 hrs)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="goalProgressFill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="subjectChart"></canvas>
+      </div>
+    </section>
+
+    <!-- F1 & F3: Add / Edit Entry Form -->
+    <section class="card form-section">
+      <h2 id="formTitle">Log Study Session</h2>
+      <form id="studyForm" novalidate>
+        <input type="hidden" id="editId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="dateInput">Date *</label>
+            <input type="date" id="dateInput" required />
+          </div>
+          <div class="form-group">
+            <label for="subjectInput">Subject *</label>
+            <select id="subjectInput" required>
+              <option value="">Select subject...</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science">Science</option>
+              <option value="English">English</option>
+              <option value="Social Studies">Social Studies</option>
+              <option value="Computer Science">Computer Science</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="topicInput">Topic Studied *</label>
+            <input type="text" id="topicInput" placeholder="e.g., Quadratic Equations" maxlength="60" required />
+          </div>
+          <div class="form-group">
+            <label for="minutesInput">Duration (Minutes) *</label>
+            <input type="number" id="minutesInput" placeholder="45" min="5" max="600" required />
+          </div>
+          <div class="form-group">
+            <label for="confidenceInput">Confidence (1–5) *</label>
+            <select id="confidenceInput" required>
+              <option value="5">5 — Mastered</option>
+              <option value="4">4 — Good</option>
+              <option value="3" selected>3 — Average</option>
+              <option value="2">2 — Needs Revision</option>
+              <option value="1">1 — Struggling</option>
+            </select>
+          </div>
+        </div>
+        <p id="formError" class="error-msg" role="alert"></p>
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn-primary">Add Session</button>
+          <button type="button" id="cancelEditBtn" class="btn-secondary hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- F2 & F4: Saved History + Filter & Search -->
+    <section class="card history-section">
+      <div class="section-header">
+        <h2>Saved Study History</h2>
+        <button id="resetDemoBtn" class="btn-outline" title="Restore sample data">Reset Demo Data</button>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search topic or subject..." />
+        <select id="subjectFilter">
+          <option value="ALL">All Subjects</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Science">Science</option>
+          <option value="English">English</option>
+          <option value="Social Studies">Social Studies</option>
+          <option value="Computer Science">Computer Science</option>
+        </select>
+      </div>
+
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>StudyPulse — Built for educational and demonstration purposes only. Uses fictional sample data stored locally in your browser.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
